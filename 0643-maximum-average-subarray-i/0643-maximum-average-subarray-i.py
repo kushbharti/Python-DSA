@@ -4,9 +4,9 @@ class Solution:
         max_sum = window_sum
 
         for right in range(k, len(nums)):
-            window_sum += nums[right]
-            window_sum -= nums[right - k]
-
-            max_sum = max(max_sum, window_sum)
+            window_sum = window_sum + nums[right] - nums[right - k]
+            
+            if window_sum > max_sum:
+                max_sum = window_sum
 
         return max_sum / k
